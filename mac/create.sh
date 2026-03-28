@@ -1,4 +1,4 @@
-#!/bin/bash
+﻿#!/bin/bash
 
 # ============================================================
 #  Create a Docker WordPress Site
@@ -41,7 +41,7 @@ if ! docker info &> /dev/null 2>&1; then
     exit 1
 fi
 
-echo -e "${GREEN}✓ Docker is installed and running${NC}"
+echo -e "${GREEN}âœ“ Docker is installed and running${NC}"
 echo ""
 
 # --- Resolve sites directory ---
@@ -122,13 +122,13 @@ DB_USER="wp_${SITE_NAME}"
 DB_PASSWORD=$(generate_password)
 DB_ROOT_PASSWORD=$(generate_password)
 
-echo -e "${GREEN}✓ Generated secure database credentials${NC}"
+echo -e "${GREEN}âœ“ Generated secure database credentials${NC}"
 
 # --- 8. Create project directory ---
 mkdir -p "$SITES_DIR/$SITE_NAME"
 cd "$SITES_DIR/$SITE_NAME"
 
-echo -e "${GREEN}✓ Created project folder: sites/${SITE_NAME}/${NC}"
+echo -e "${GREEN}âœ“ Created project folder: sites/${SITE_NAME}/${NC}"
 
 # --- 9. Create .env file ---
 cat > .env <<EOF
@@ -143,7 +143,7 @@ WP_ADMIN_PASSWORD=${WP_PASSWORD}
 WP_ADMIN_EMAIL=${WP_EMAIL}
 EOF
 
-echo -e "${GREEN}✓ Created .env file with all credentials${NC}"
+echo -e "${GREEN}âœ“ Created .env file with all credentials${NC}"
 
 # --- 10. Ensure nginx-proxy is running ---
 PROXY_RUNNING=$(docker ps --filter "name=nginx-proxy" --format "{{.Names}}" 2>/dev/null)
@@ -161,9 +161,9 @@ if [ -z "$PROXY_RUNNING" ]; then
         echo -e "${RED}Failed to start nginx-proxy. Is port 80 in use?${NC}"
         exit 1
     fi
-    echo -e "${GREEN}✓ nginx-proxy started on port 80${NC}"
+    echo -e "${GREEN}âœ“ nginx-proxy started on port 80${NC}"
 else
-    echo -e "${GREEN}✓ nginx-proxy is already running${NC}"
+    echo -e "${GREEN}âœ“ nginx-proxy is already running${NC}"
 fi
 
 SITE_URL="http://${SITE_NAME}.localhost"
@@ -221,7 +221,7 @@ networks:
     external: true
 COMPOSEFILE
 
-echo -e "${GREEN}✓ Created docker-compose.yml${NC}"
+echo -e "${GREEN}âœ“ Created docker-compose.yml${NC}"
 
 # --- 12. Pull latest images and start containers ---
 echo ""
@@ -284,7 +284,7 @@ if [ "$INSTALL_SUCCESS" = false ]; then
     echo -e "${YELLOW}  Auto-setup could not be confirmed. You may need to finish setup at:${NC}"
     echo "  ${SITE_URL}/wp-admin/install.php"
 else
-    echo -e "${GREEN}✓ WordPress installed and configured!${NC}"
+    echo -e "${GREEN}âœ“ WordPress installed and configured!${NC}"
 fi
 
 # --- 15. Set site URL in the database ---
@@ -304,7 +304,7 @@ while [ $URL_ATTEMPTS -lt 5 ]; do
 done
 
 if [ "$URL_SUCCESS" = true ]; then
-    echo -e "${GREEN}✓ Site URL configured!${NC}"
+    echo -e "${GREEN}âœ“ Site URL configured!${NC}"
 else
     echo -e "${YELLOW}  Could not set .localhost URL automatically.${NC}"
 fi

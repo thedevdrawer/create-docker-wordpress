@@ -1,4 +1,4 @@
-#!/bin/bash
+﻿#!/bin/bash
 
 # ============================================================
 #  Delete a Docker WordPress Site
@@ -110,14 +110,14 @@ cd "$SITES_DIR/$SITE_NAME"
 
 echo -e "${CYAN}Stopping containers...${NC}"
 docker compose down -v 2>/dev/null
-echo -e "${GREEN}✓ Containers and volumes removed${NC}"
+echo -e "${GREEN}âœ“ Containers and volumes removed${NC}"
 
 cd "$SITES_DIR"
 
 # --- Remove the folder ---
 echo -e "${CYAN}Deleting folder sites/${SITE_NAME}/...${NC}"
 rm -rf "$SITES_DIR/$SITE_NAME"
-echo -e "${GREEN}✓ Folder deleted${NC}"
+echo -e "${GREEN}âœ“ Folder deleted${NC}"
 
 echo ""
 echo -e "${GREEN}${BOLD}========================================${NC}"
